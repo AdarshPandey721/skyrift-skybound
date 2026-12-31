@@ -1,0 +1,31 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no"><title>Skyrift III • Skybound</title>
+<style>
+@font-face{font-family:C;src:url(cinzel.woff2)}@font-face{font-family:B;src:url(barlow-condensed.woff2)}
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{background:#09162f;color:ivory;margin:0;overflow:hidden;font:18px B}
+canvas,section{position:fixed;inset:0;width:100%;height:100%}section{display:grid;place-items:center;text-align:center;background:#050b23ad}
+[hidden]{display:none!important}
+#home{background:linear-gradient(90deg,#070b23ec,#090d2866 47%,transparent 76%);justify-items:start}
+#brand{width:54%}h1,h2{font:8vw/.98 C;margin:2vh 0;color:#ffda91;background:linear-gradient(#fffdeb 25%,#ffca70 80%);color:transparent;background-clip:text;filter:drop-shadow(0 4px #713833) drop-shadow(0 6px 9px #060920)}
+h2{font:30px C}strong{letter-spacing:.43em;font-size:clamp(17px,2vw,32px);color:#ffdd90}
+button{background:#0c1834db;color:white;font:18px B;letter-spacing:2px;border:1px solid #ffd28e99;padding:12px 20px;cursor:pointer;border-radius:5px}button:hover{filter:brightness(1.24);border-color:white}button:active{transform:scale(.95)}
+.primary{background:linear-gradient(#ffe9a8,#ffae47);border:2px solid #fff2c8;color:#271825;box-shadow:0 4px #944029,0 0 26px #fdb34344;font-size:21px}
+nav button{display:block;width:236px;margin:14px auto}nav{margin-top:6vh}small{display:block;color:#cdd8ee;letter-spacing:2px;font-size:14px;margin-top:24px}
+#tools{position:fixed;right:12px;top:12px}#tools button{padding:6px;width:40px;height:40px}
+article{padding:20px;background:#0b1835;border:1px solid #e6b370;border-radius:14px;width:min(94vw,440px);max-height:98dvh;overflow:auto;touch-action:pan-y}p{font:15px/1.45 system-ui}b{color:#ffda83}article button{margin:6px}
+#pad{position:fixed;bottom:12px;right:12px;width:180px;text-align:right}#pad button{padding:9px 0;width:80px;font-size:15px;letter-spacing:1px;margin:3px}
+#stick{position:fixed;bottom:12px;left:18px;width:98px;height:98px;border:1px solid #fff8;background:#162648ab;border-radius:50%}#nub{margin:27px;width:42px;height:42px;border-radius:50%;background:#89edffbd}
+@media(max-aspect-ratio:1/1){#brand{width:100%;align-self:start;padding-top:8vh}h1{font-size:15vw}nav{position:fixed;width:100%;bottom:4vh}#home{background:linear-gradient(#040925bb,transparent 40%,transparent 60%,#050d25ed)}svg{height:46px}}
+@media(max-height:500px){nav{margin-top:10px}nav button{padding:6px;margin:9px auto}small{margin-top:12px}svg{height:40px}article{width:92%;padding:8px}h2,p{margin:6px}#tools{top:4px;right:4px}}
+.duration{display:flex;margin:auto;width:236px;gap:8px}.duration button{margin:0;padding:8px 0;font-size:17px;letter-spacing:1px}.duration span{display:block;font-size:12px;color:#c0d1e4;letter-spacing:2px}.duration [aria-pressed=true]{background:#3b2b2dee;color:#ffdd94;border-color:#ffda89;box-shadow:inset 0 0 0 1px #ffd075}.duration [aria-pressed=true] span{color:#ffda89}
+article{width:min(94vw,490px);padding:20px 26px}article *{touch-action:pan-y}article h2{margin:0}.rule,.win,.note{font-size:14px;margin:10px auto}.win{color:#ffdc93}.note{color:#b6cbe4;font-size:12px}em,i{font-weight:bold;font-style:normal}em{color:#58ecff}i{color:#ff829e}.moves{margin:14px 0;text-align:left;font:14px/1.3 system-ui;color:#edf5ff}.moves div{display:grid;grid-template-columns:106px 1fr;gap:12px;align-items:center;padding:6px 0;border-top:1px solid #ffffff1a}kbd{background:#1c3253;color:#a2edff;padding:5px 2px;font:16px B;border-radius:4px;text-align:center}
+@media(max-height:570px) and (orientation:landscape){article{width:min(96vw,790px);padding:8px 15px}article h2{font-size:23px}.moves{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:12px;margin:6px 0}.moves div{grid-template-columns:82px 1fr;gap:6px;padding:4px 0}kbd{font-size:14px}.rule,.win,.note{font-size:12px;margin:4px auto}article button,article .primary{padding:8px 15px;font-size:16px}.duration button{padding:4px}}
+</style>
+<canvas id=c></canvas>
+<section id=home><div id=brand>
+<svg width="190" height="72" viewBox="0 0 190 72" fill="#ffda89"><path id=w d="M73 20L0 4 19 22 74 32M75 36L24 28 41 41 78 46M80 50L48 47 66 56 86 59"/><use href="#w" transform="translate(190) scale(-1 1)"/><path fill="none" stroke="#ffda89" stroke-width="3" d="M95 3L115 15 110 48 95 67 80 48 75 15Z"/><text x="95" y="44" text-anchor="middle" font-family="serif" font-size="32">III</text></svg>
+<h1>Skyrift</h1><strong>SKYBOUND</strong>
+<nav><div class="duration" role="group" aria-label="Match length"><button id=time60>1 MIN <span>QUICK</span></button><button id=time120>2 MIN <span>FULL</span></button></div><button id=go class=primary>▶ &nbsp; CONTROLS &amp; PLAY</button><small id=best></small></nav></div></section>
+<div id=tools><button id=pause hidden aria-label="Pause">Ⅱ</button> <button id=sound aria-label="Sound">♫</button></div>
+<div id=mobile hidden><div id=stick><div id=nub></div></div><div id=pad><button id=vault style="color:#73edff">VAULT</button><br><button id=pass>PASS</button><button id=boost>BOOST</button><button id=fire class=primary style="width:166px">SHOOT</button></div></div>
+<section hidden id=modal><article id=box></article></section><audio id=song loop src="flight.mp3"></audio><script src="three.min.js"></script><script src="cup.js"></script></html>
